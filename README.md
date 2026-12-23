@@ -1,0 +1,67 @@
+# Widerrufsbutton nach § 356a BGB: Formular, Speicherung, Eingangsbestätigung
+
+Fertige, getestete Umsetzung der elektronischen Widerrufsfunktion, die Onlineshops in Deutschland seit dem 19. Juni 2026 anbieten müssen. Für eigene Shops und für Systeme ohne eingebaute Funktion. Ohne Abhängigkeiten, MIT-Lizenz.
+
+- **PHP** (ab 8.0): [`widerruf.php`](widerruf.php), eine einzelne Datei
+- **Node.js** (ab 20): [`widerruf.mjs`](widerruf.mjs), läuft mit `node:http` und Express, Beispiel in [`example.mjs`](example.mjs)
+
+> **Erst prüfen, ob Sie das brauchen:** Shopware 6 (ab 6.7.9.0), JTL-Shop (ab 5.7) und plentyShop LTS (ab 5.0.81) bringen die Funktion mit, für WooCommerce gibt es Plugins. [Übersicht je Shopsystem mit Quellen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#shopsysteme)
+
+*English: tested reference implementation of the electronic withdrawal button required for German online shops (§ 356a BGB, implementing Directive (EU) 2023/2673). Accessible form, server-side timestamp, confirmation e-mail. PHP and Node.js, no dependencies.*
+
+## PHP einbauen
+
+1. `$shop`, `$from` und `$log` oben in der Datei anpassen (oder als Umgebungsvariablen `WIDERRUF_SHOP`, `WIDERRUF_FROM`, `WIDERRUF_LOG` setzen). `$log` muss außerhalb des öffentlichen Web-Ordners liegen, sonst verweigert das Skript das Speichern.
+2. Datei hochladen, z. B. nach `/widerruf.php`.
+3. Im Footer **jeder** Seite verlinken: `<a href="/widerruf.php">Vertrag widerrufen</a>`
+
+Der Versand läuft über die PHP-Funktion `mail()`. Kommen Mails nicht an, ersetzen Sie die Funktion `$send` durch den SMTP-Versand Ihres Shops.
+
+## Node.js einbauen
+
+```js
+import express from 'express';
+import { createWithdrawHandler } from './widerruf.mjs';
+
+const app = express();
+app.all('/widerruf', createWithdrawHandler({
+  shop: 'Muster-Shop',
+  save: async (erklaerung) => { /* in die Datenbank schreiben, Fehler werfen lassen */ },
+  sendMail: async ({ to, subject, text }) => { /* z. B. nodemailer */ },
+}));
+```
+
+Hinter einem Reverse-Proxy in Express `app.set('trust proxy', 1)` setzen, sonst zählt das Limit alle Kunden als eine Adresse.
+
+## Abnahmeliste
+
+Gilt für jede Umsetzung, auch wenn Sie den Code hier nicht verwenden:
+
+| Anforderung | Grundlage |
+|---|---|
+| Link oder Button „Vertrag widerrufen“, gut lesbar, hervorgehoben, während der ganzen Widerrufsfrist auf jeder Seite erreichbar | § 356a Abs. 1 BGB |
+| Auch ohne Kundenkonto und Login nutzbar (Gastbestellungen) | § 356a Abs. 1 BGB („leicht zugänglich“), unsere Auslegung |
+| Abgefragt werden nur Name, Angabe zum Vertrag und E-Mail; kein Pflichtfeld für einen Grund | § 356a Abs. 2 BGB |
+| Absenden über „Widerruf bestätigen“ | § 356a Abs. 3 BGB |
+| Eingangsbestätigung sofort per E-Mail, mit Inhalt der Erklärung, Datum und Uhrzeit | § 356a Abs. 4 BGB |
+| Zeitpunkt des Eingangs serverseitig gespeichert | § 356a Abs. 5 BGB (Nachweis der Frist) |
+| Sichtbare Beschriftungen, Fehlermeldung am Feld, Tastaturbedienung, sichtbarer Fokus, Statusmeldung, kein CAPTCHA-Rätsel | WCAG 2.1 AA; Pflicht, wenn der Shop unter das BFSG fällt |
+
+Gesetzestext: [§ 356a BGB](https://www.gesetze-im-internet.de/bgb/__356a.html)
+
+## Entscheidungen im Code
+
+- **Erst speichern, dann mailen.** Schlägt das Speichern fehl, sieht der Kunde einen Fehler und keine falsche Bestätigung. Schlägt nur die Mail fehl, bleibt der Widerruf mit Zeitstempel erhalten.
+- **Spam-Verdacht löscht nichts.** Honeypot und Limit (10 je IP und Stunde) verhindern nur die automatische Mail an fremde Adressen. Die Erklärung wird mit `suspicious: true` gespeichert. **Diese Fälle müssen Sie zeitnah selbst prüfen und bestätigen.**
+- **Keine Prüfung der Bestellnummer.** Ein Tippfehler darf den Widerruf nicht verhindern; gleichen Sie die Nummer bei der Bearbeitung ab.
+- **Personenbezogene Daten:** Nehmen Sie die Speicherung in Ihre Datenschutzerklärung und Ihr Löschkonzept auf. Die PHP-Fassung speichert die IP-Adresse nur als Hashwert für das Limit.
+
+## Testen
+
+`npm test` prüft beide Fassungen mit denselben Tests über echtes HTTP (PHP nur, wenn `php` installiert ist). Den fertigen Shop prüft der kostenlose [Widerrufsbutton-Prüfer](https://bfsgradar.de/tools/widerrufsbutton-pruefen?utm_source=github): Er sucht die Schaltfläche, folgt ihr und kontrolliert Beschriftungen, CAPTCHA und Login-Pflicht.
+
+## Hinweis
+
+Technische Vorlage ohne Gewähr und keine Rechtsberatung. Texte und Ablauf stimmen Sie mit Ihrem Rechtstexte-Anbieter ab. Für Österreich gilt § 13a FAGG mit eigener Terminologie; [der Generator](https://bfsgradar.de/tools/widerrufsbutton-pruefen?utm_source=github#generator) gibt dafür passende Texte aus.
+
+Gepflegt von [BFSG-Radar](https://bfsgradar.de/?utm_source=github). Fehler bitte als Issue melden.
