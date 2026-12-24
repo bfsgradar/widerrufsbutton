@@ -5,7 +5,7 @@ Fertige, getestete Umsetzung der elektronischen Widerrufsfunktion, die Onlinesho
 - **PHP** (ab 8.0): [`widerruf.php`](widerruf.php), eine einzelne Datei
 - **Node.js** (ab 20): [`widerruf.mjs`](widerruf.mjs), läuft mit `node:http` und Express, Beispiel in [`example.mjs`](example.mjs)
 
-> **Erst prüfen, ob Sie das brauchen:** Shopware 6 (ab 6.7.9.0), JTL-Shop (ab 5.7) und plentyShop LTS (ab 5.0.81) bringen die Funktion mit. WooCommerce hat sie ab 11.1 eingebaut, aber ausgeschaltet und ohne Link im Shop ([Anleitung und Plugin-Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#woocommerce)). [Übersicht je Shopsystem mit Quellen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#shopsysteme)
+> **Erst prüfen, ob Sie das brauchen:** Shopware 6 (ab 6.7.9.0), JTL-Shop (ab 5.7) und plentyShop LTS (ab 5.0.81) bringen die Funktion mit. WooCommerce hat sie ab 11.1 eingebaut, aber ausgeschaltet und ohne Link im Shop ([Anleitung und Plugin-Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#woocommerce)). Gambio hat sie ab 26.05.0, in bestehenden Shops aber nicht sichtbar. Für Magento 2, Sylius und Contao gibt es kostenlose Module; beim verbreiteten Magento-Modul sollten Sie [Link, Frist und Texte anpassen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#magento). [Übersicht je Shopsystem mit Quellen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#shopsysteme)
 
 *English: tested reference implementation of the electronic withdrawal button required for German online shops (§ 356a BGB, implementing Directive (EU) 2023/2673). Accessible form, server-side timestamp, confirmation e-mail. PHP and Node.js, no dependencies.*
 
