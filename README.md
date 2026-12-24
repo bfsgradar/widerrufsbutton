@@ -60,6 +60,12 @@ Gesetzestext: [§ 356a BGB](https://www.gesetze-im-internet.de/bgb/__356a.html)
 
 `npm test` prüft beide Fassungen mit denselben Tests über echtes HTTP (PHP nur, wenn `php` installiert ist). Den fertigen Shop prüft der kostenlose [Widerrufsbutton-Prüfer](https://bfsgradar.de/tools/widerrufsbutton-pruefen?utm_source=github): Er sucht die Schaltfläche, folgt ihr und kontrolliert Beschriftungen, CAPTCHA und Login-Pflicht.
 
+Der Prüfer lässt sich auch im Terminal, in der CI oder von einem KI-Werkzeug aufrufen (kostenlos, ohne Anmeldung, höchstens 20 Abrufe je Stunde; der Shop muss öffentlich erreichbar sein, abgesendet wird nichts):
+
+```sh
+curl -H "Accept: text/markdown" "https://bfsgradar.de/tools/widerrufsbutton-pruefen?url=https://ihr-shop.de"
+```
+
 ## Hinweis
 
 Technische Vorlage ohne Gewähr und keine Rechtsberatung. Texte und Ablauf stimmen Sie mit Ihrem Rechtstexte-Anbieter ab. Für Österreich gilt § 13a FAGG mit eigener Terminologie; [der Generator](https://bfsgradar.de/tools/widerrufsbutton-pruefen?utm_source=github#generator) gibt dafür passende Texte aus.
