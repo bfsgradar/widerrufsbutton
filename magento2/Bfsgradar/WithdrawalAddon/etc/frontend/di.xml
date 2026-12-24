@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Zwernemann\Withdrawal\Block\Withdrawal\View">
+        <plugin name="bfsgradar_withdrawal_addon" type="Bfsgradar\WithdrawalAddon\Plugin\WithdrawalForm"/>
+    </type>
+</config>
