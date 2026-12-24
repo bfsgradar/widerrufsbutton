@@ -1,0 +1,6 @@
+{% comment %} Vorlage "Request received": Eingang der Erklärung mit Datum und Uhrzeit (§ 356a Abs. 4 BGB) {% endcomment %}
+{% if return.requested_at %}
+  <p>Eingang Ihrer Erklärung: {{ return.requested_at | date: "%d.%m.%Y, %H:%M Uhr (%Z)" }}</p>
+{% elsif requested_edit.requested_at %}
+  <p>Eingang Ihrer Erklärung: {{ requested_edit.requested_at | date: "%d.%m.%Y, %H:%M Uhr (%Z)" }}</p>
+{% endif %}
