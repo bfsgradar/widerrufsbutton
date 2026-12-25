@@ -10,6 +10,8 @@ Das kostenlose Modul [Zwernemann_Withdrawal](https://github.com/Zwernemann/magen
 
 ## Einbau
 
+Mit Composer: `composer require bfsgradar/module-withdrawal-addon` ([Packagist](https://packagist.org/packages/bfsgradar/module-withdrawal-addon), [eigenes Repository](https://github.com/bfsgradar/magento2-withdrawal-addon)), danach `bin/magento module:enable Zwernemann_Withdrawal Bfsgradar_WithdrawalAddon` und `bin/magento setup:upgrade`. Ohne Composer:
+
 1. Zuerst das Modul von Zwernemann installieren: `composer require zwernemann/module-withdrawal`
 2. Ordner `Bfsgradar` nach `app/code/` kopieren (Ergebnis: `app/code/Bfsgradar/WithdrawalAddon/registration.php`)
 3. `bin/magento module:enable Bfsgradar_WithdrawalAddon && bin/magento setup:upgrade`, im Produktivmodus danach `setup:di:compile` und `setup:static-content:deploy de_DE`, dann `cache:flush`

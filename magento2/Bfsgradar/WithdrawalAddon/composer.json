@@ -1,0 +1,16 @@
+{
+    "name": "bfsgradar/module-withdrawal-addon",
+    "description": "Magento 2: Zusatzmodul für den Widerrufsbutton (§ 356a BGB) von Zwernemann. Footer-Link „Vertrag widerrufen“, Widerruf von Gastbestellungen trotz Anmeldung, Beschriftungen für Screenreader. Add-on for zwernemann/module-withdrawal: footer link, guest orders while logged in, accessible names.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "keywords": ["magento2", "mage-os", "widerrufsbutton", "widerruf", "356a BGB", "withdrawal", "withdrawal button", "accessibility", "barrierefreiheit"],
+    "homepage": "https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop#magento",
+    "authors": [{ "name": "BFSG-Radar", "homepage": "https://bfsgradar.de" }],
+    "support": { "issues": "https://github.com/bfsgradar/magento2-withdrawal-addon/issues", "docs": "https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop#magento" },
+    "require": {
+        "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": ">=103.0.0",
+        "zwernemann/module-withdrawal": "^1.9.6"
+    },
+    "autoload": { "files": ["registration.php"], "psr-4": { "Bfsgradar\\WithdrawalAddon\\": "" } }
+}
