@@ -56,9 +56,22 @@ Gesetzestext: [§ 356a BGB](https://www.gesetze-im-internet.de/bgb/__356a.html)
 - **Keine Prüfung der Bestellnummer.** Ein Tippfehler darf den Widerruf nicht verhindern; gleichen Sie die Nummer bei der Bearbeitung ab.
 - **Personenbezogene Daten:** Nehmen Sie die Speicherung in Ihre Datenschutzerklärung und Ihr Löschkonzept auf. Die PHP-Fassung speichert die IP-Adresse nur als Hashwert für das Limit.
 
+## Selbsttest für jeden Shop (localhost, Staging, CI)
+
+[`pruefen.mjs`](pruefen.mjs) funktioniert unabhängig von unserem Code mit jedem Shop. Eine Datei, Node.js ab 20, keine Abhängigkeiten:
+
+```sh
+curl -O https://raw.githubusercontent.com/bfsgradar/widerrufsbutton/main/pruefen.mjs
+node pruefen.mjs http://localhost:3000 http://localhost:3000/produkt/1   # sendet nichts ab
+node pruefen.mjs http://localhost:3000 --absenden=ich@example.org        # Testwiderruf, nur lokale Adressen
+node pruefen.mjs http://localhost:3000 --browser                         # React, Vue & Co., braucht Playwright im Projekt
+```
+
+Geprüft werden Schaltfläche, Anmeldezwang, „Widerruf bestätigen“, Beschriftungen, Pflichtfeld „Grund“, Seitentitel und mit `--absenden` auch Fehlermeldungen und unbekannte Bestellnummern. Exit-Code 1 bei Fehlern, `--json` für Maschinen. Die Eingangsbestätigung kontrollieren Sie selbst im Postfach. [Alle Abnahmekriterien](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#abnahme)
+
 ## Testen
 
-`npm test` prüft beide Fassungen mit denselben Tests über echtes HTTP (PHP nur, wenn `php` installiert ist). Den fertigen Shop prüft der kostenlose [Widerrufsbutton-Prüfer](https://bfsgradar.de/tools/widerrufsbutton-pruefen?utm_source=github): Er sucht die Schaltfläche, folgt ihr und kontrolliert Beschriftungen, CAPTCHA und Login-Pflicht.
+`npm test` prüft beide Fassungen und den Selbsttest über echtes HTTP (PHP nur, wenn `php` installiert ist). Den fertigen, öffentlich erreichbaren Shop prüft der kostenlose [Widerrufsbutton-Prüfer](https://bfsgradar.de/tools/widerrufsbutton-pruefen?utm_source=github): Er sucht die Schaltfläche, folgt ihr und kontrolliert Beschriftungen, CAPTCHA und Login-Pflicht.
 
 Der Prüfer lässt sich auch im Terminal, in der CI oder von einem KI-Werkzeug aufrufen (kostenlos, ohne Anmeldung, höchstens 20 Abrufe je Stunde; der Shop muss öffentlich erreichbar sein, abgesendet wird nichts):
 

@@ -1,10 +1,11 @@
 {
   "name": "widerrufsbutton",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Widerrufsfunktion nach § 356a BGB: barrierefreies Formular, Speicherung mit Zeitstempel, Eingangsbestätigung (Node.js und PHP)",
   "type": "module",
   "exports": "./widerruf.mjs",
+  "bin": { "widerrufsbutton": "./pruefen.mjs" },
   "engines": { "node": ">=20" },
   "scripts": { "test": "node --test test/*.test.mjs" },
   "license": "MIT"
