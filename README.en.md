@@ -61,6 +61,8 @@ It looks for the button on each page, follows it (including into an app's iframe
 
 ## Reference implementation
 
+For Laravel 11 to 13 there is a [Composer package](https://github.com/bfsgradar/laravel-widerrufsbutton#english) with German and English texts.
+
 [`widerruf.php`](widerruf.php) (PHP 8, single file) and [`widerruf.mjs`](widerruf.mjs) (Node.js, `node:http` or Express) provide the form, storage with server time and the confirmation e-mail. All texts are German; translate them for other countries. There is also a [Magento 2 add-on](magento2/) and a [Liquid snippet for Shopify's confirmation e-mail](shopify/).
 
 Two design decisions worth copying: store first, then send the e-mail, so a mail failure never loses a withdrawal. And do not reject unknown order numbers, because a typo must not prevent the withdrawal.
