@@ -13,7 +13,7 @@ Fertige, getestete Umsetzung der elektronischen Widerrufsfunktion, die Onlinesho
 
 1. `$shop`, `$from` und `$log` oben in der Datei anpassen (oder als Umgebungsvariablen `WIDERRUF_SHOP`, `WIDERRUF_FROM`, `WIDERRUF_LOG` setzen). `$log` muss außerhalb des öffentlichen Web-Ordners liegen, sonst verweigert das Skript das Speichern.
 2. Datei hochladen, z. B. nach `/widerruf.php`.
-3. Im Footer **jeder** Seite verlinken: `<a href="/widerruf.php">Vertrag widerrufen</a>`
+3. Im Footer **jeder** Seite verlinken: `<a href="/widerruf.php">Vertrag widerrufen</a>`. Der Link muss sich sichtbar von AGB und Impressum abheben, ein grauer Textlink dazwischen wurde bereits abgemahnt: [CSS und Hintergrund](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop#hervorheben)
 
 Der Versand läuft über die PHP-Funktion `mail()`. Kommen Mails nicht an, ersetzen Sie die Funktion `$send` durch den SMTP-Versand Ihres Shops.
 

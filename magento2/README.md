@@ -20,6 +20,7 @@ Entfernen: `bin/magento module:disable Bfsgradar_WithdrawalAddon`, Ordner lösch
 
 - **Frist erhöhen:** Die Vorgabe von 14 Tagen zählt ab dem Versand, die gesetzliche Frist beginnt in der Regel erst mit dem Erhalt der Ware.
 - **Texte:** „Widerruf absenden“ im Theme durch „Widerruf bestätigen“ ersetzen.
+- **Hervorheben:** Das Modul setzt einen normalen Footer-Link. § 356a Abs. 1 BGB verlangt „hervorgehoben platziert“, gestalten Sie ihn deshalb per CSS als Button: [Anleitung](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop#hervorheben)
 - **Hyvä:** Den Footer-Link im Footer-Template ergänzen. Mit Hyvä haben wir das Zusatzmodul nicht getestet.
 
 Schritt für Schritt: [Ratgeber mit Testergebnissen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#magento)
