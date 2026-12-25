@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { check, findEntry, findForm, httpGet, isLocal } from '../pruefen.mjs';
+import { EU_LABELS, check, findEntry, findForm, httpGet, isLocal } from '../pruefen.mjs';
 import { createWithdrawHandler } from '../widerruf.mjs';
 
 const serve = async (fn) => { const s = createServer(fn); await new Promise((r) => { s.listen(0, '127.0.0.1', r); }); return { url: `http://127.0.0.1:${s.address().port}/`, stop: () => { s.closeAllConnections(); s.close(); } }; };
@@ -75,4 +76,15 @@ test('Erkennung: Beschriftungen und versteckte Felder', () => {
   const f = findForm('<form role="search"><input name="q"></form><form><label>Name <input name="n" required></label><div hidden><input name="website"></div><input type="hidden" name="csrf" value="1"><button>Widerruf bestätigen</button></form>');
   assert.deepEqual(f.fields.map((x) => [x.name, x.label, x.required]), [['n', 'Name', true]]);
   assert.equal(f.hidden[0].name, 'csrf');
+});
+
+test('Beschriftungen aller 24 EU-Sprachen werden erkannt und stimmen mit labels.json überein', async () => {
+  const { labels } = JSON.parse(readFileSync(new URL('../labels.json', import.meta.url), 'utf8'));
+  assert.equal(Object.keys(labels).length, 24);
+  assert.deepEqual(Object.fromEntries(Object.entries(labels).map(([k, v]) => [k, [v.withdraw, v.confirm]])), EU_LABELS);
+  for (const [lang, [open, confirm]] of Object.entries(EU_LABELS)) {
+    const get = async (url) => ({ url, status: 200, html: page(url.endsWith('/w') ? `<form><label>E-Mail <input type="email" name="email" autocomplete="email"></label><button>${confirm}</button></form>` : `<a href="/w">${open}</a>`) });
+    const out = await check(['http://shop.test/'], { get });
+    assert.equal(out.filter((o) => o.level === 'ok').length, 3, lang); assert.deepEqual(errors(out), [], lang);
+  }
 });

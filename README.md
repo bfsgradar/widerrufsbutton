@@ -7,7 +7,7 @@ Fertige, getestete Umsetzung der elektronischen Widerrufsfunktion, die Onlinesho
 
 > **Erst prüfen, ob Sie das brauchen:** JTL-Shop (ab 5.7) und plentyShop LTS (ab 5.0.81) bringen die Funktion mit. Bei JTL-Shop fehlt der Formularseite ein eigener Titel ([Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#jtl)). Shopware 6 hat sie ab 6.7.9.0, der Button im Footer ist aber ab Werk ausgeschaltet ([Anleitung und Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#shopware)). WooCommerce hat sie ab 11.1 eingebaut, aber ausgeschaltet und ohne Link im Shop ([Anleitung und Plugin-Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#woocommerce)). Gambio hat sie ab 26.05.0, in bestehenden Shops aber nicht sichtbar. Shopify verweist auf Anfragen im Kundenkonto; in deren Bestätigungs-Mail fehlen ab Werk Datum und Uhrzeit, der [Liquid-Baustein](shopify/) ergänzt sie. Für Magento 2, Sylius und Contao gibt es kostenlose Module; für das verbreitete Magento-Modul liegt hier ein geprüftes [Zusatzmodul](magento2/) (Footer-Link, Gastbestellungen, Beschriftungen), außerdem sollten Sie [Link, Frist und Texte anpassen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#magento). [Übersicht je Shopsystem mit Quellen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#shopsysteme)
 
-*English: tested reference implementation of the electronic withdrawal button required for German online shops (§ 356a BGB, implementing Directive (EU) 2023/2673). Accessible form, server-side timestamp, confirmation e-mail. PHP and Node.js, no dependencies.*
+**[English version: labels in all 24 EU languages, checker, code](README.en.md)**
 
 ## PHP einbauen
 
@@ -32,6 +32,10 @@ app.all('/widerruf', createWithdrawHandler({
 ```
 
 Hinter einem Reverse-Proxy in Express `app.set('trust proxy', 1)` setzen, sonst zählt das Limit alle Kunden als eine Adresse.
+
+## Beschriftungen für andere EU-Länder
+
+[`labels.json`](labels.json) enthält „Vertrag widerrufen“ und „Widerruf bestätigen“ in allen 24 Amtssprachen, wörtlich aus Artikel 11a der Richtlinie (Tabelle in der [englischen Fassung](README.en.md)). Das nationale Recht kann andere Worte verwenden.
 
 ## Abnahmeliste
 

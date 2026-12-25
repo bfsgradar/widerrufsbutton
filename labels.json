@@ -1,0 +1,103 @@
+{
+  "source": "Directive (EU) 2023/2673, Article 1(3), inserting Article 11a(1) and (3) into Directive 2011/83/EU",
+  "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj",
+  "note": "Wording of the directive. National law can use different words; check it for each country.",
+  "labels": {
+    "bg": {
+      "withdraw": "откажете се от договора тук",
+      "confirm": "потвърждавам отказа"
+    },
+    "cs": {
+      "withdraw": "zde odstoupit od smlouvy",
+      "confirm": "potvrdit odstoupení od smlouvy"
+    },
+    "da": {
+      "withdraw": "Fortryd aftale",
+      "confirm": "Bekræft fortrydelse"
+    },
+    "de": {
+      "withdraw": "Vertrag widerrufen",
+      "confirm": "Widerruf bestätigen"
+    },
+    "el": {
+      "withdraw": "Πατήστε εδώ για υπαναχώρηση",
+      "confirm": "επιβεβαίωση υπαναχώρησης"
+    },
+    "en": {
+      "withdraw": "withdraw from contract here",
+      "confirm": "confirm withdrawal"
+    },
+    "es": {
+      "withdraw": "desistir del contrato aquí",
+      "confirm": "confirmar desistimiento"
+    },
+    "et": {
+      "withdraw": "Taganen lepingust",
+      "confirm": "Kinnitan taganemise"
+    },
+    "fi": {
+      "withdraw": "Peruuta sopimus tästä",
+      "confirm": "Vahvista peruuttaminen"
+    },
+    "fr": {
+      "withdraw": "renoncer au contrat ici",
+      "confirm": "confirmer la rétractation"
+    },
+    "ga": {
+      "withdraw": "tarraing siar ón gconradh anseo",
+      "confirm": "dearbhaigh an tarraingt siar"
+    },
+    "hr": {
+      "withdraw": "odustati od ugovora",
+      "confirm": "potvrditi odustajanje"
+    },
+    "hu": {
+      "withdraw": "elállás a szerződéstől",
+      "confirm": "elállás megerősítése"
+    },
+    "it": {
+      "withdraw": "recedere dal contratto qui",
+      "confirm": "conferma recesso"
+    },
+    "lt": {
+      "withdraw": "atsisakyti sutarties čia",
+      "confirm": "patvirtinti sutarties atsisakymą"
+    },
+    "lv": {
+      "withdraw": "Atteikties no līguma",
+      "confirm": "Apstiprināt atteikumu"
+    },
+    "mt": {
+      "withdraw": "irtira mill-kuntratt hawnhekk",
+      "confirm": "ikkonferma r-reċess"
+    },
+    "nl": {
+      "withdraw": "hier de overeenkomst herroepen",
+      "confirm": "herroeping bevestigen"
+    },
+    "pl": {
+      "withdraw": "odstąp od umowy tutaj",
+      "confirm": "potwierdź odstąpienie od umowy"
+    },
+    "pt": {
+      "withdraw": "retrate-se do contrato aqui",
+      "confirm": "confirmar retratação"
+    },
+    "ro": {
+      "withdraw": "retrageți-vă din contract aici",
+      "confirm": "confirmați retragerea"
+    },
+    "sk": {
+      "withdraw": "odstúpiť od zmluvy tu",
+      "confirm": "potvrdiť odstúpenie od zmluvy"
+    },
+    "sl": {
+      "withdraw": "kliknite tukaj za odstop od pogodbe",
+      "confirm": "potrdi odstop od pogodbe"
+    },
+    "sv": {
+      "withdraw": "ångra avtalet här",
+      "confirm": "bekräfta frånträde"
+    }
+  }
+}

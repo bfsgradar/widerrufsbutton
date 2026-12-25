@@ -23,6 +23,37 @@ const OPEN = /^vertrag(?: hier)? widerrufen$/i;
 const OPEN_LIKE = /\b(vertrag|kaufvertrag|bestellung|auftrag|kauf)\b.*\bwiderrufen\b|\bwiderrufen\b.*\b(vertrag|bestellung)\b|^(jetzt|online) widerrufen$|^widerruf (erklären|einreichen|starten)$|\bvertrag\b.*\bzurücktreten\b/i;
 const INFO = /widerrufsbelehrung|widerrufsrecht|widerrufsformular|rückgabe/i;
 const CONFIRM = /^widerruf bestätigen$/i;
+// Beschriftungen aus Art. 11a der Richtlinie 2011/83/EU in allen EU-Sprachen, siehe labels.json
+export const EU_LABELS = {
+  bg: ["откажете се от договора тук", "потвърждавам отказа"],
+  cs: ["zde odstoupit od smlouvy", "potvrdit odstoupení od smlouvy"],
+  da: ["Fortryd aftale", "Bekræft fortrydelse"],
+  de: ["Vertrag widerrufen", "Widerruf bestätigen"],
+  el: ["Πατήστε εδώ για υπαναχώρηση", "επιβεβαίωση υπαναχώρησης"],
+  en: ["withdraw from contract here", "confirm withdrawal"],
+  es: ["desistir del contrato aquí", "confirmar desistimiento"],
+  et: ["Taganen lepingust", "Kinnitan taganemise"],
+  fi: ["Peruuta sopimus tästä", "Vahvista peruuttaminen"],
+  fr: ["renoncer au contrat ici", "confirmer la rétractation"],
+  ga: ["tarraing siar ón gconradh anseo", "dearbhaigh an tarraingt siar"],
+  hr: ["odustati od ugovora", "potvrditi odustajanje"],
+  hu: ["elállás a szerződéstől", "elállás megerősítése"],
+  it: ["recedere dal contratto qui", "conferma recesso"],
+  lt: ["atsisakyti sutarties čia", "patvirtinti sutarties atsisakymą"],
+  lv: ["Atteikties no līguma", "Apstiprināt atteikumu"],
+  mt: ["irtira mill-kuntratt hawnhekk", "ikkonferma r-reċess"],
+  nl: ["hier de overeenkomst herroepen", "herroeping bevestigen"],
+  pl: ["odstąp od umowy tutaj", "potwierdź odstąpienie od umowy"],
+  pt: ["retrate-se do contrato aqui", "confirmar retratação"],
+  ro: ["retrageți-vă din contract aici", "confirmați retragerea"],
+  sk: ["odstúpiť od zmluvy tu", "potvrdiť odstúpenie od zmluvy"],
+  sl: ["kliknite tukaj za odstop od pogodbe", "potrdi odstop od pogodbe"],
+  sv: ["ångra avtalet här", "bekräfta frånträde"],
+};
+const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+const euWord = (i) => { const set = new Set(Object.values(EU_LABELS).map((l) => norm(l[i]))); return (s) => set.has(norm(s)); };
+const isOpen = ((eu) => (s) => OPEN.test(s) || eu(s))(euWord(0));
+const isConfirm = ((eu) => (s) => CONFIRM.test(s) || eu(s))(euWord(1));
 const CAPTCHA = /g-recaptcha|recaptcha\/api|hcaptcha\.com|h-captcha|challenges\.cloudflare\.com\/turnstile|cf-turnstile|friendlycaptcha|frc-captcha/i;
 
 export function controls(html) {
@@ -38,14 +69,14 @@ export function controls(html) {
 
 export function findEntry(html) {
   const c = controls(html).filter((x) => x.name.length <= 120);
-  return c.find((x) => OPEN.test(x.name)) || c.find((x) => OPEN_LIKE.test(x.name) && !INFO.test(x.name)) || null;
+  return c.find((x) => isOpen(x.name)) || c.find((x) => OPEN_LIKE.test(x.name) && !INFO.test(x.name)) || null;
 }
 
 export function findForm(html) {
   const body = strip(html);
   const forms = (body.match(/<form\b[\s\S]*?<\/form\s*>/gi) || []).filter((f) => !/^<form\b[^>]*role\s*=\s*["']search/i.test(f) && !/type\s*=\s*["']?search/i.test(f));
   const names = (f) => controls(f).filter((c) => c.kind !== 'a').map((c) => c.name);
-  const form = forms.find((f) => names(f).some((n) => CONFIRM.test(n))) || forms.find((f) => names(f).some((n) => /widerruf/i.test(n))) || forms.find((f) => /type\s*=\s*["']?email/i.test(f) && !/newsletter/i.test(f)) || null;
+  const form = forms.find((f) => names(f).some(isConfirm)) || forms.find((f) => names(f).some((n) => /widerruf/i.test(n))) || forms.find((f) => /type\s*=\s*["']?email/i.test(f) && !/newsletter/i.test(f)) || null;
   if (!form) return null;
   // Per hidden ausgeblendete Behälter (z. B. ein Honeypot) sind für niemanden erreichbar
   const visible = form.replace(/<(div|p|span)\b(?=[^>]*\shidden(?=[\s=>]))[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
@@ -73,7 +104,7 @@ export async function check(urls, { submit = '', get, rendered = false }) {
     const e = findEntry(page.html);
     if (!e) { add('fehler', `${url}: kein Link und kein Button „Vertrag widerrufen“ ${rendered ? 'gefunden' : 'im HTML. Lädt der Footer per JavaScript, mit --browser prüfen'}`, '§ 356a Abs. 1 BGB'); continue; }
     if (!entry) { entry = e; from = page.url; }
-    add(OPEN.test(e.name) ? 'ok' : 'hinweis', `${url}: „${e.name}“ gefunden${OPEN.test(e.name) ? '' : ', Gesetzeswortlaut ist „Vertrag widerrufen“'}`, '§ 356a Abs. 1 BGB');
+    add(isOpen(e.name) ? 'ok' : 'hinweis', `${url}: „${e.name}“ gefunden${isOpen(e.name) ? '' : ', Gesetzeswortlaut ist „Vertrag widerrufen“'}`, '§ 356a Abs. 1 BGB');
     if (e.kind === 'pseudo') add('fehler', 'Die Schaltfläche ist ein div/span mit Klick-Handler statt Link oder Button', 'WCAG 2.1.1, 4.1.2');
     if (e.hidden) add('hinweis', 'Die Schaltfläche ist mit hidden oder aria-hidden versteckt', '§ 356a Abs. 1 BGB');
   }
@@ -92,11 +123,11 @@ export async function check(urls, { submit = '', get, rendered = false }) {
     add('hinweis', `Das Formular liegt in einem iframe von ${new URL(frame, target.url).host}${form ? '' : ' und war nicht auslesbar, bitte von Hand prüfen'}`);
     if (!form) return out;
   }
-  if (/type\s*=\s*["']?password/i.test(strip(target.html)) && !form?.buttons.some((b) => /widerruf/i.test(b))) { add('fehler', 'Die Zielseite verlangt eine Anmeldung. Gastbesteller haben kein Konto', '§ 356a Abs. 1 BGB, unsere Auslegung'); return out; }
+  if (/type\s*=\s*["']?password/i.test(strip(target.html)) && !form?.buttons.some((b) => /widerruf/i.test(b) || isConfirm(b))) { add('fehler', 'Die Zielseite verlangt eine Anmeldung. Gastbesteller haben kein Konto', '§ 356a Abs. 1 BGB, unsere Auslegung'); return out; }
   if (!form) { add(rendered ? 'fehler' : 'hinweis', rendered ? 'Kein Widerrufsformular auf der Zielseite gefunden' : 'Kein Widerrufsformular im HTML der Zielseite, Rest nicht geprüft. Lädt es per JavaScript, mit --browser prüfen', '§ 356a Abs. 2 BGB'); return out; }
   if (!clean(/<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(target.html)?.[1] || '')) add('fehler', 'Die Formularseite hat keinen Titel', 'WCAG 2.4.2');
   if (!/<html\b[^>]*\slang\s*=\s*["']?[a-z]/i.test(target.html)) add('fehler', 'Auf der Formularseite fehlt die Sprache (<html lang="de">)', 'WCAG 3.1.1');
-  const confirm = form.buttons.find((b) => CONFIRM.test(b));
+  const confirm = form.buttons.find(isConfirm);
   add(confirm ? 'ok' : 'hinweis', confirm ? `Button „${confirm}“ gefunden` : `Kein Button „Widerruf bestätigen“ (gefunden: ${form.buttons.map((b) => `„${b}“`).join(', ') || 'keiner'}). Bei mehreren Schritten den letzten von Hand prüfen`, '§ 356a Abs. 3 BGB');
   const nameless = form.fields.filter((f) => !f.label && !f.skip); // tabindex=-1: Spamschutz, nicht per Tab erreichbar
   if (nameless.length) add('fehler', `Felder ohne Beschriftung: ${nameless.map((f) => f.name || f.type).join(', ')}. Ausnahme: per CSS ganz ausgeblendetes Spamschutz-Feld`, 'WCAG 1.3.1, 3.3.2, 4.1.2');
