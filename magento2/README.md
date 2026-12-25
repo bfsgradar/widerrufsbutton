@@ -16,6 +16,8 @@ Mit Composer: `composer require bfsgradar/module-withdrawal-addon` ([Packagist](
 2. Ordner `Bfsgradar` nach `app/code/` kopieren (Ergebnis: `app/code/Bfsgradar/WithdrawalAddon/registration.php`)
 3. `bin/magento module:enable Bfsgradar_WithdrawalAddon && bin/magento setup:upgrade`, im Produktivmodus danach `setup:di:compile` und `setup:static-content:deploy de_DE`, dann `cache:flush`
 
+**Sie nutzen die Abspaltung `run-as-root/module-withdrawal`?** Composer lehnt das Zusatzmodul dann ab, weil es das Original verlangt. Kopieren Sie stattdessen die Dateien nach `app/code/Bfsgradar/WithdrawalAddon/`. Formular, Templates und Konfiguration von 1.9.6-p1 sind mit dem Original 1.9.6 identisch (Quelltext am 25.12.2026 verglichen, nicht im Shop getestet).
+
 Entfernen: `bin/magento module:disable Bfsgradar_WithdrawalAddon`, Ordner löschen, `setup:upgrade`. Das Zusatzmodul legt keine Daten an.
 
 ## Das bleibt von Hand
