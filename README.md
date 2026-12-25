@@ -83,6 +83,10 @@ Der Prüfer lässt sich auch im Terminal, in der CI oder von einem KI-Werkzeug a
 curl -H "Accept: text/markdown" "https://bfsgradar.de/tools/widerrufsbutton-pruefen?url=https://ihr-shop.de"
 ```
 
+## Mehrere Kunden-Shops betreuen
+
+Der kostenlose [Referenz-Check](https://bfsgradar.de/agenturen/referenz-check?utm_source=github) sucht die Schaltfläche in bis zu 10 Shops auf einmal und prüft sie auf Barrierefreiheit. Vorlagen für Angebot und Abnahmeprotokoll gibt es kostenpflichtig im [Agentur-Kit](https://bfsgradar.de/agentur-kit?utm_source=github#widerrufsbutton) (49 € netto).
+
 ## Hinweis
 
 Technische Vorlage ohne Gewähr und keine Rechtsberatung. Texte und Ablauf stimmen Sie mit Ihrem Rechtstexte-Anbieter ab. Für Österreich gilt § 13a FAGG mit eigener Terminologie; [der Generator](https://bfsgradar.de/tools/widerrufsbutton-pruefen?utm_source=github#generator) gibt dafür passende Texte aus.
