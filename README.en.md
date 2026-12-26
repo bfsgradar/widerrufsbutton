@@ -63,6 +63,8 @@ It looks for the button on each page, follows it (including into an app's iframe
 
 For Laravel 11 to 13 there is a [Composer package](https://github.com/bfsgradar/laravel-widerrufsbutton/blob/main/README.en.md) with German and English texts, for TYPO3 13.4 and 14.3 an [extension](https://github.com/bfsgradar/typo3-widerrufsbutton).
 
+Using Claude Code, Cursor or another coding agent? `npx skills add bfsgradar/widerrufsbutton` installs a [skill](skills/widerrufsbutton/SKILL.md) (in German) with the rules, install steps and checks.
+
 ### Next.js, Express and other Node.js servers
 
 [`widerruf.mjs`](widerruf.mjs) has no dependencies, ships TypeScript types and includes German and English texts. Node.js 20 or later.

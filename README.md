@@ -11,6 +11,14 @@ Fertige, getestete Umsetzung der elektronischen Widerrufsfunktion, die Onlinesho
 
 **[English version: labels in all 24 EU languages, checker, code](README.en.md)**
 
+## Mit Claude Code, Cursor und anderen KI-Werkzeugen
+
+```sh
+npx skills add bfsgradar/widerrufsbutton
+```
+
+Der [Skill](skills/widerrufsbutton/SKILL.md) erklärt dem Werkzeug, welche Systeme die Funktion schon mitbringen, wie der Code eingebaut wird und wie es das Ergebnis prüft.
+
 ## PHP einbauen
 
 1. `$shop`, `$from` und `$log` oben in der Datei anpassen (oder als Umgebungsvariablen `WIDERRUF_SHOP`, `WIDERRUF_FROM`, `WIDERRUF_LOG` setzen). `$log` muss außerhalb des öffentlichen Web-Ordners liegen, sonst verweigert das Skript das Speichern.
