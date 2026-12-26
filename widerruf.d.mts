@@ -1,7 +1,7 @@
 export interface Declaration { name: string; order: string; email: string; items: string }
 export interface StoredDeclaration extends Declaration { /** ISO 8601, Serverzeit */ receivedAt: string; /** true: Bitte von Hand prüfen und bestätigen, es ging keine Mail hinaus */ suspicious: boolean }
 export interface Mail { to: string; subject: string; text: string }
-export type Lang = 'de' | 'en';
+export type Lang = 'de' | 'en' | 'fr' | 'nl' | 'it' | 'es' | 'pl';
 export interface Received { day: string; time: string; zone?: string }
 export interface Texts {
   title: string; button: string; errorPrefix: string; intro: (shop: string) => string; check: string;

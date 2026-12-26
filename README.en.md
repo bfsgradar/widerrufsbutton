@@ -71,10 +71,10 @@ claude mcp add --transport http bfsgradar https://bfsgradar.de/mcp
 
 ### Next.js, Express and other Node.js servers
 
-[`widerruf.mjs`](widerruf.mjs) has no dependencies, ships TypeScript types and includes German and English texts. Node.js 20 or later.
+[`widerruf.mjs`](widerruf.mjs) has no dependencies, ships TypeScript types and includes texts in German, English, French, Dutch, Italian, Spanish and Polish (`lang`). French, Dutch, Italian, Spanish and Polish texts are machine translations by us (buttons follow the wording of the directive), so have them proofread before you go live. Node.js 20 or later.
 
 ```sh
-npm i github:bfsgradar/widerrufsbutton#v1.3.0
+npm i github:bfsgradar/widerrufsbutton#v1.4.0
 ```
 
 ```ts

@@ -7,7 +7,7 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync, readdirSync, chmo
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { createWithdrawHandler, createWithdrawRoute, formatReceived } from '../widerruf.mjs';
+import { TEXTS, createWithdrawHandler, createWithdrawRoute, formatReceived } from '../widerruf.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const good = { name: 'Erika Müller', order: '10023', email: 'erika@example.org', items: 'Tasse\nTeller' };
@@ -141,6 +141,20 @@ test('Englisch: Seite, Fehler und Mail ohne deutsche Reste, mit Zeitzone', async
   assert.match(ok, /We received your withdrawal on 26 December 2026 at 23:30 \(CET\)/);
   assert.ok(mails[0].text.includes('26 December 2026 at 23:30 (CET)'));
   for (const h of [form, bad, ok, mails[0].text, mails[0].subject]) assert.ok(!/Widerruf|Bitte|Bestell|Pflicht|Uhr/.test(h.replaceAll('Erika Müller', '')), h);
+});
+
+test('Weitere Sprachen: vollständig, Button nach labels.json, keine deutschen oder englischen Reste', async () => {
+  const labels = JSON.parse(readFileSync(new URL('../labels.json', import.meta.url), 'utf8')).labels;
+  const DAY = { fr: '26 décembre 2026', nl: '26 december 2026', it: '26 dicembre 2026', es: '26 de diciembre de 2026', pl: '26 grudnia 2026' };
+  for (const lang of Object.keys(DAY)) {
+    assert.deepEqual(Object.keys(TEXTS[lang]).sort(), Object.keys(TEXTS.de).sort(), lang);
+    assert.equal(TEXTS[lang].button.toLowerCase(), labels[lang].confirm.toLowerCase());
+    const mails = []; const { GET, POST } = createWithdrawRoute({ ...silent, lang, sendMail: async (m) => { mails.push(m); }, now: () => new Date('2026-12-26T22:30:00Z') });
+    const form = await (await GET(new Request('https://shop.example/widerruf'))).text(); const bad = await (await POST(req({}))).text(); const ok = await (await POST(req(good))).text();
+    assert.ok(form.includes(`<html lang="${lang}">`)); assert.equal(bad.match(/class="err"/g).length, 3);
+    for (const h of [ok, mails[0].text]) { assert.ok(h.includes(DAY[lang]) && h.includes('23:30'), h); }
+    for (const h of [form, bad, ok, mails[0].text, mails[0].subject]) assert.ok(!/Widerruf\b|Bitte|Bestellnummer|Pflicht|Uhr|undefined|Please|withdrawal|\(required\)/.test(h), h);
+  }
 });
 
 test('Eigenes Layout und eigene Texte, Shopname bleibt maskiert', async () => {

@@ -5,7 +5,7 @@ Fertige, getestete Umsetzung der elektronischen Widerrufsfunktion, die Onlinesho
 - **PHP** (ab 8.0): [`widerruf.php`](widerruf.php), eine einzelne Datei
 - **Laravel** (11 bis 13): eigenes Paket [`bfsgradar/laravel-widerrufsbutton`](https://github.com/bfsgradar/laravel-widerrufsbutton), Einbau per Composer mit Migration, Mail und Blade-Komponente
 - **TYPO3** (13.4 und 14.3): Erweiterung [`bfsgradar/typo3-widerrufsbutton`](https://github.com/bfsgradar/typo3-widerrufsbutton) mit Inhaltselement, Backend-Liste und Footer-Link
-- **Next.js, Express und andere Node.js-Server** (ab 20): [`widerruf.mjs`](widerruf.mjs) mit TypeScript-Typen, deutsch und englisch, `npm i github:bfsgradar/widerrufsbutton#v1.3.0`
+- **Next.js, Express und andere Node.js-Server** (ab 20): [`widerruf.mjs`](widerruf.mjs) mit TypeScript-Typen, deutsch und englisch, `npm i github:bfsgradar/widerrufsbutton#v1.4.0`
 
 > **Erst prüfen, ob Sie das brauchen:** JTL-Shop (ab 5.7) und plentyShop LTS (ab 5.0.81) bringen die Funktion mit. Bei JTL-Shop fehlt der Formularseite ein eigener Titel ([Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#jtl)). Shopware 6 hat sie ab 6.7.9.0, der Button im Footer ist aber ab Werk ausgeschaltet ([Anleitung und Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#shopware)); eine Liste der Widerrufe mit Warnung bei gescheiterter Mail ergänzt das Plugin [Widerrufsprotokoll](https://github.com/bfsgradar/shopware-widerrufsprotokoll). WooCommerce hat sie ab 11.1 eingebaut, aber ausgeschaltet und ohne Link im Shop ([Anleitung und Plugin-Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#woocommerce)). Gambio hat sie ab 26.05.0, in bestehenden Shops aber nicht sichtbar. Shopify verweist auf Anfragen im Kundenkonto; in deren Bestätigungs-Mail fehlen ab Werk Datum und Uhrzeit, der [Liquid-Baustein](shopify/) ergänzt sie. Für Magento 2, Sylius und Contao gibt es kostenlose Module; für das verbreitete Magento-Modul liegt hier ein geprüftes [Zusatzmodul](magento2/) (Footer-Link, Gastbestellungen, Beschriftungen), außerdem sollten Sie [Link, Frist und Texte anpassen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#magento). [Übersicht je Shopsystem mit Quellen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#shopsysteme)
 
@@ -36,7 +36,7 @@ Der Versand läuft über die PHP-Funktion `mail()`. Kommen Mails nicht an, erset
 ## Next.js einbauen (App Router)
 
 ```sh
-npm i github:bfsgradar/widerrufsbutton#v1.3.0
+npm i github:bfsgradar/widerrufsbutton#v1.4.0
 ```
 
 ```ts
@@ -56,7 +56,7 @@ Dazu in `app/layout.tsx` im Footer: `<a href="/widerruf">Vertrag widerrufen</a>`
 Die Funktion arbeitet mit `Request` und `Response`. Damit passt sie auch zu Hono (`app.all('/widerruf', (c) => handler(c.req.raw))`, `handler` kommt aus demselben Aufruf) und nach demselben Muster zu Astro, SvelteKit, Bun und Deno. Geprüft sind Next.js 15 und 16 sowie Hono 5.
 
 - **Gleiches Aussehen wie Ihr Shop:** `layout: ({ title, content, lang }) => '<!doctype html>…'` setzt das Formular in Ihr eigenes Seitengerüst. Ohne `layout` erscheint eine schlichte, barrierefreie Seite.
-- **Englisch:** `lang: 'en'`. Einzelne Texte ersetzt `texts: { order: 'Kursnummer (Pflicht)' }`.
+- **Sprachen:** `lang: 'en'`, `'fr'`, `'nl'`, `'it'`, `'es'` oder `'pl'`, Standard ist Deutsch. Französisch, Niederländisch, Italienisch, Spanisch und Polnisch sind mit KI übersetzt (Button nach dem Wortlaut der Richtlinie), bitte vor dem Einsatz gegenlesen lassen. Einzelne Texte ersetzt `texts: { order: 'Kursnummer (Pflicht)' }`.
 - **Limit:** Die Zählung liegt im Arbeitsspeicher und gilt bei Serverless-Hosting nur je Instanz. Die Adresse kommt aus `x-real-ip` oder `x-forwarded-for`; setzt Ihr Hoster andere Kopfzeilen, geben Sie `clientIp` an.
 
 ## Express und node:http einbauen

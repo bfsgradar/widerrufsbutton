@@ -65,7 +65,149 @@ Kind regards
 ${shop}
 `,
   },
+  // Übersetzungen mit KI erstellt, nicht von Muttersprachlern geprüft: vor dem Einsatz gegenlesen lassen. Button nach dem Wortlaut der Richtlinie (labels.json).
+  fr: {
+    title: 'Renoncer au contrat', button: 'Confirmer la rétractation', errorPrefix: 'Erreur : ',
+    intro: (shop) => `Ce formulaire vous permet de vous rétracter de votre contrat avec ${shop}. Vous n’avez pas à indiquer de motif.`,
+    check: 'Veuillez vérifier vos informations :',
+    name: 'Votre nom (obligatoire)', nameError: 'Veuillez saisir votre nom.',
+    order: 'Numéro de commande ou de contrat (obligatoire)', orderError: 'Veuillez saisir votre numéro de commande ou de contrat.',
+    email: 'E-mail pour l’accusé de réception (obligatoire)', emailError: 'Veuillez saisir une adresse e-mail valide, par exemple nom@example.com.',
+    items: 'Quels articles ? (facultatif, vide = tout le contrat)', leaveEmpty: 'Laissez ce champ vide',
+    received: ({ day, time, zone }) => `Nous avons reçu votre rétractation le ${day} à ${time} (${zone}).`,
+    mailSent: (email) => `L’accusé de réception est en route vers ${email}.`, mailLater: 'Nous vous enverrons l’accusé de réception séparément.',
+    failed: 'Votre rétractation n’a pas pu être enregistrée. Veuillez réessayer ou nous écrire par e-mail.',
+    mailSubject: (data) => `Accusé de réception de votre rétractation – ${data.order}`,
+    mailText: ({ shop, data, day, time, zone }) => `Bonjour ${data.name},
+
+Nous avons reçu votre rétractation le ${day} à ${time} (${zone}).
+
+Contenu de votre déclaration :
+- Nom : ${data.name}
+- Numéro de commande ou de contrat : ${data.order}
+- E-mail : ${data.email}
+- Articles : ${data.items || 'tout le contrat'}
+
+Nos informations sur le droit de rétractation expliquent la suite.
+
+Cordialement
+${shop}
+`,
+  },
+  nl: {
+    title: 'Overeenkomst herroepen', button: 'Herroeping bevestigen', errorPrefix: 'Fout: ',
+    intro: (shop) => `Met dit formulier herroept u uw overeenkomst met ${shop}. U hoeft geen reden op te geven.`,
+    check: 'Controleer uw gegevens:',
+    name: 'Uw naam (verplicht)', nameError: 'Vul uw naam in.',
+    order: 'Bestel- of contractnummer (verplicht)', orderError: 'Vul uw bestel- of contractnummer in.',
+    email: 'E-mailadres voor de ontvangstbevestiging (verplicht)', emailError: 'Vul een geldig e-mailadres in, bijvoorbeeld naam@example.com.',
+    items: 'Welke artikelen? (optioneel, leeg = hele overeenkomst)', leaveEmpty: 'Laat dit veld leeg',
+    received: ({ day, time, zone }) => `Wij hebben uw herroeping ontvangen op ${day} om ${time} uur (${zone}).`,
+    mailSent: (email) => `De ontvangstbevestiging is onderweg naar ${email}.`, mailLater: 'Wij sturen u de ontvangstbevestiging apart toe.',
+    failed: 'Uw herroeping kon niet worden opgeslagen. Probeer het opnieuw of stuur ons een e-mail.',
+    mailSubject: (data) => `Ontvangstbevestiging van uw herroeping – ${data.order}`,
+    mailText: ({ shop, data, day, time, zone }) => `Beste ${data.name},
+
+Wij hebben uw herroeping ontvangen op ${day} om ${time} uur (${zone}).
+
+Inhoud van uw verklaring:
+- Naam: ${data.name}
+- Bestel- of contractnummer: ${data.order}
+- E-mail: ${data.email}
+- Artikelen: ${data.items || 'hele overeenkomst'}
+
+In onze informatie over het herroepingsrecht leest u hoe het verdergaat.
+
+Met vriendelijke groet
+${shop}
+`,
+  },
+  it: {
+    title: 'Recedere dal contratto', button: 'Conferma recesso', errorPrefix: 'Errore: ',
+    intro: (shop) => `Con questo modulo può recedere dal contratto con ${shop}. Non è necessario indicare un motivo.`,
+    check: 'Verifichi i dati inseriti:',
+    name: 'Nome e cognome (obbligatorio)', nameError: 'Inserisca nome e cognome.',
+    order: 'Numero d’ordine o di contratto (obbligatorio)', orderError: 'Inserisca il numero d’ordine o di contratto.',
+    email: 'E-mail per la conferma di ricezione (obbligatorio)', emailError: 'Inserisca un indirizzo e-mail valido, ad esempio nome@example.com.',
+    items: 'Quali articoli? (facoltativo, vuoto = intero contratto)', leaveEmpty: 'Lasciare vuoto',
+    received: ({ day, time, zone }) => `Abbiamo ricevuto il suo recesso in data ${day} alle ore ${time} (${zone}).`,
+    mailSent: (email) => `La conferma di ricezione è in arrivo a ${email}.`, mailLater: 'Le invieremo la conferma di ricezione separatamente.',
+    failed: 'Non è stato possibile salvare il recesso. Riprovi o ci scriva un’e-mail.',
+    mailSubject: (data) => `Conferma di ricezione del recesso – ${data.order}`,
+    mailText: ({ shop, data, day, time, zone }) => `Gentile ${data.name},
+
+Abbiamo ricevuto il suo recesso in data ${day} alle ore ${time} (${zone}).
+
+Contenuto della sua dichiarazione:
+- Nome: ${data.name}
+- Numero d’ordine o di contratto: ${data.order}
+- E-mail: ${data.email}
+- Articoli: ${data.items || 'intero contratto'}
+
+Le nostre informazioni sul diritto di recesso spiegano i passi successivi.
+
+Cordiali saluti
+${shop}
+`,
+  },
+  es: {
+    title: 'Desistir del contrato', button: 'Confirmar desistimiento', errorPrefix: 'Error: ',
+    intro: (shop) => `Con este formulario puede desistir de su contrato con ${shop}. No es necesario indicar ningún motivo.`,
+    check: 'Revise sus datos:',
+    name: 'Nombre y apellidos (obligatorio)', nameError: 'Introduzca su nombre y apellidos.',
+    order: 'Número de pedido o de contrato (obligatorio)', orderError: 'Introduzca su número de pedido o de contrato.',
+    email: 'Correo electrónico para el acuse de recibo (obligatorio)', emailError: 'Introduzca un correo electrónico válido, por ejemplo, nombre@example.com.',
+    items: '¿Qué artículos? (opcional, vacío = todo el contrato)', leaveEmpty: 'Déjelo vacío',
+    received: ({ day, time, zone }) => `Hemos recibido su desistimiento el ${day} a las ${time} (${zone}).`,
+    mailSent: (email) => `El acuse de recibo está en camino a ${email}.`, mailLater: 'Le enviaremos el acuse de recibo por separado.',
+    failed: 'No hemos podido guardar su desistimiento. Inténtelo de nuevo o escríbanos un correo electrónico.',
+    mailSubject: (data) => `Acuse de recibo de su desistimiento – ${data.order}`,
+    mailText: ({ shop, data, day, time, zone }) => `Hola, ${data.name}:
+
+Hemos recibido su desistimiento el ${day} a las ${time} (${zone}).
+
+Contenido de su declaración:
+- Nombre: ${data.name}
+- Número de pedido o de contrato: ${data.order}
+- Correo electrónico: ${data.email}
+- Artículos: ${data.items || 'todo el contrato'}
+
+Nuestra información sobre el derecho de desistimiento explica los próximos pasos.
+
+Atentamente
+${shop}
+`,
+  },
+  pl: {
+    title: 'Odstąp od umowy', button: 'Potwierdź odstąpienie od umowy', errorPrefix: 'Błąd: ',
+    intro: (shop) => `Za pomocą tego formularza można odstąpić od umowy zawartej z ${shop}. Nie trzeba podawać przyczyny.`,
+    check: 'Proszę sprawdzić dane:',
+    name: 'Imię i nazwisko (wymagane)', nameError: 'Proszę podać imię i nazwisko.',
+    order: 'Numer zamówienia lub umowy (wymagane)', orderError: 'Proszę podać numer zamówienia lub umowy.',
+    email: 'E-mail do potwierdzenia otrzymania (wymagane)', emailError: 'Proszę podać prawidłowy adres e-mail, na przykład nazwa@example.com.',
+    items: 'Których produktów dotyczy odstąpienie? (opcjonalnie, puste = cała umowa)', leaveEmpty: 'Proszę zostawić puste',
+    received: ({ day, time, zone }) => `Otrzymaliśmy oświadczenie o odstąpieniu od umowy: ${day}, godz. ${time} (${zone}).`,
+    mailSent: (email) => `Potwierdzenie otrzymania zostało wysłane na adres ${email}.`, mailLater: 'Potwierdzenie otrzymania wyślemy osobno.',
+    failed: 'Nie udało się zapisać oświadczenia. Proszę spróbować ponownie lub napisać do nas e-mail.',
+    mailSubject: (data) => `Potwierdzenie otrzymania odstąpienia od umowy – ${data.order}`,
+    mailText: ({ shop, data, day, time, zone }) => `Dzień dobry,
+
+Otrzymaliśmy oświadczenie o odstąpieniu od umowy: ${day}, godz. ${time} (${zone}).
+
+Treść oświadczenia:
+- Imię i nazwisko: ${data.name}
+- Numer zamówienia lub umowy: ${data.order}
+- E-mail: ${data.email}
+- Produkty: ${data.items || 'cała umowa'}
+
+Dalsze kroki opisujemy w pouczeniu o prawie odstąpienia od umowy.
+
+Z poważaniem
+${shop}
+`,
+  },
 };
+const LOCALE = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', nl: 'nl-NL', it: 'it-IT', es: 'es-ES', pl: 'pl-PL' };
 
 export function parseDeclaration(body = {}, t = TEXTS.de) {
   const data = { name: line(body.name, 100), order: line(body.order, 60), email: line(body.email, 200), items: text(body.items, 1000) };
@@ -77,7 +219,7 @@ export function parseDeclaration(body = {}, t = TEXTS.de) {
 }
 
 export function formatReceived(date, lang = 'de', timeZone = 'Europe/Berlin') {
-  const part = (o, l = lang === 'de' ? 'de-DE' : 'en-GB') => new Intl.DateTimeFormat(l, { timeZone, ...o });
+  const part = (o, l = LOCALE[lang] ?? 'en-GB') => new Intl.DateTimeFormat(l, { timeZone, ...o });
   return {
     day: part({ day: '2-digit', month: lang === 'de' ? '2-digit' : 'long', year: 'numeric' }).format(date),
     time: part({ hour: '2-digit', minute: '2-digit' }).format(date),
@@ -161,7 +303,7 @@ const webRoute = (core, clientIp) => {
 
 function createCore({ shop, path = '/widerruf', save, sendMail, onMailError, limit = 10, lang = 'de', texts = {}, timeZone = 'Europe/Berlin', layout, now = () => new Date() }) {
   if (!shop || typeof save !== 'function' || typeof sendMail !== 'function') throw new TypeError('shop, save und sendMail sind nötig');
-  if (!TEXTS[lang]) throw new TypeError(`lang: nur ${Object.keys(TEXTS).join(' oder ')}, andere Sprachen über texts`);
+  if (!TEXTS[lang]) throw new TypeError(`lang: nur ${Object.keys(TEXTS).join(', ')}, andere Sprachen über texts`);
   const t = { ...TEXTS[lang], ...texts };
   const tooMany = createLimit(limit);
   const page = (status, opts = {}, headers = {}) => ({
@@ -203,7 +345,7 @@ function createCore({ shop, path = '/widerruf', save, sendMail, onMailError, lim
  * sendMail  async ({ to, subject, text }) => void   Versand an den Kunden (nodemailer, API …)
  * onMailError  async (erklärung, fehler) => void   freiwillig: Fall vormerken oder Team benachrichtigen, wenn die Mail scheitert
  * limit     höchstens so viele automatische Mails je IP und Stunde (0 = aus)
- * lang      'de' (Standard) oder 'en'; einzelne Texte über texts überschreiben
+ * lang      'de' (Standard), 'en', 'fr', 'nl', 'it', 'es' oder 'pl'; einzelne Texte über texts überschreiben
  * layout    ({ title, content, lang }) => html   eigenes Seitengerüst; title und content sind bereits maskiert
  */
 export function createWithdrawHandler({ clientIp = nodeIp, ...options }) {

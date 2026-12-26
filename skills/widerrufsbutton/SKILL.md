@@ -29,7 +29,7 @@ Keinen eigenen Code schreiben, wenn es eine gepflegte Lösung gibt.
 | Magento 2, PrestaShop, Sylius, Contao | kostenlose Module vorhanden |
 | Laravel 11 bis 13 | `composer require bfsgradar/laravel-widerrufsbutton` |
 | TYPO3 13.4 und 14.3 | `composer require bfsgradar/typo3-widerrufsbutton` |
-| Next.js, Hono, Express, Node.js | `npm i github:bfsgradar/widerrufsbutton#v1.3.0`, siehe unten |
+| Next.js, Hono, Express, Node.js | `npm i github:bfsgradar/widerrufsbutton#v1.4.0`, siehe unten |
 | PHP ohne Framework | [widerruf.php](https://raw.githubusercontent.com/bfsgradar/widerrufsbutton/main/widerruf.php), eine Datei |
 
 Einrichtung je System mit Quellen (Stand Dezember 2026, Versionen vor dem Einbau prüfen): https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop#shopsysteme
