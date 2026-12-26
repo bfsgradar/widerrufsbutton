@@ -63,7 +63,33 @@ It looks for the button on each page, follows it (including into an app's iframe
 
 For Laravel 11 to 13 there is a [Composer package](https://github.com/bfsgradar/laravel-widerrufsbutton/blob/main/README.en.md) with German and English texts, for TYPO3 13.4 and 14.3 an [extension](https://github.com/bfsgradar/typo3-widerrufsbutton).
 
-[`widerruf.php`](widerruf.php) (PHP 8, single file) and [`widerruf.mjs`](widerruf.mjs) (Node.js, `node:http` or Express) provide the form, storage with server time and the confirmation e-mail. All texts are German; translate them for other countries. There is also a [Magento 2 add-on](magento2/) and a [Liquid snippet for Shopify's confirmation e-mail](shopify/).
+### Next.js, Express and other Node.js servers
+
+[`widerruf.mjs`](widerruf.mjs) has no dependencies, ships TypeScript types and includes German and English texts. Node.js 20 or later.
+
+```sh
+npm i github:bfsgradar/widerrufsbutton#v1.2.0
+```
+
+```ts
+// Next.js App Router: app/withdraw/route.ts
+import { createWithdrawRoute } from 'widerrufsbutton';
+
+export const { GET, POST } = createWithdrawRoute({
+  shop: 'Example Shop',
+  lang: 'en',
+  path: '/withdraw',
+  save: async (declaration) => { /* write to your database, let errors throw */ },
+  sendMail: async ({ to, subject, text }) => { /* nodemailer, Resend, SES …, let errors throw */ },
+  onMailError: async (declaration, error) => { /* optional: tell your team */ },
+});
+```
+
+Link it prominently on every page: `<a href="/withdraw">Withdraw from contract here</a>`. Use `<a>` rather than `<Link>`, since this is a route and not a React page, and exclude it from any login middleware. It works on `Request` and `Response`, so Hono takes it too (`handler(c.req.raw)`); Astro, SvelteKit, Bun and Deno follow the same pattern. Tested with Next.js 15 and 16 and Hono 5. For Express and `node:http` use `createWithdrawHandler` with the same options. `texts` replaces single strings or adds a language, `layout` wraps the form in your own page, `timeZone` defaults to Europe/Berlin. The rate limit is kept in memory, so on serverless hosting it counts per instance.
+
+### PHP and shop systems
+
+[`widerruf.php`](widerruf.php) (PHP 8, single file) provides the form, storage with server time and the confirmation e-mail, with German texts. There is also a [Magento 2 add-on](magento2/) and a [Liquid snippet for Shopify's confirmation e-mail](shopify/).
 
 Two design decisions worth copying: store first, then send the e-mail, so a mail failure never loses a withdrawal. And do not reject unknown order numbers, because a typo must not prevent the withdrawal.
 

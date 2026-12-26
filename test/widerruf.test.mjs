@@ -7,7 +7,7 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync, readdirSync, chmo
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { createWithdrawHandler, formatReceived } from '../widerruf.mjs';
+import { createWithdrawHandler, createWithdrawRoute, formatReceived } from '../widerruf.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const good = { name: 'Erika Müller', order: '10023', email: 'erika@example.org', items: 'Tasse\nTeller' };
@@ -77,6 +77,19 @@ common('Node.js', async () => {
   return { url: `http://localhost:${server.address().port}/widerruf`, saved: () => rows, mails: () => mails, stop: () => server.close() };
 });
 
+// Request/Response (Next.js, Hono …), hier über einen kleinen Adapter, damit dieselben Prüfungen über echtes HTTP laufen
+common('Request/Response', async () => {
+  const rows = [], mails = [];
+  const route = createWithdrawRoute({ shop: 'Test & Shop', save: async (d) => { rows.push(d); }, sendMail: async (m) => { mails.push({ ...m, raw: `To: ${m.to}\nSubject: ${m.subject}` }); } });
+  const server = createServer(async (req, res) => {
+    const chunks = []; for await (const c of req) chunks.push(c);
+    const r = await route[req.method](new Request('http://localhost' + req.url, { method: req.method, headers: { ...req.headers, 'x-real-ip': '192.0.2.1' }, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined }));
+    res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(await r.text());
+  });
+  await new Promise((r) => server.listen(0, r));
+  return { url: `http://localhost:${server.address().port}/widerruf`, saved: () => rows, mails: () => mails, stop: () => server.close() };
+});
+
 if (spawnSync('php', ['-v']).status === 0) common('PHP', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'widerruf-')), log = join(dir, 'log.jsonl'), box = join(dir, 'mail.sh');
   writeFileSync(box, `#!/bin/sh\nf=$(mktemp "${dir}/m-XXXXXX")\ncat > "$f.tmp" && mv "$f.tmp" "$f.eml"\n`); chmodSync(box, 0o755);
@@ -113,4 +126,37 @@ test('Node.js: Speichern schlägt fehl → 500 statt falscher Bestätigung, kein
 test('Zeitangabe in deutscher Zeit, Sommer und Winter', () => {
   assert.deepEqual(formatReceived(new Date('2026-07-01T22:30:00Z')), { day: '02.07.2026', time: '00:30' });
   assert.deepEqual(formatReceived(new Date('2026-12-23T16:05:00Z')), { day: '23.12.2026', time: '17:05' });
+});
+
+const req = (body, headers = {}) => new Request('https://shop.example/widerruf', { method: 'POST', body: new URLSearchParams(body), headers });
+const silent = { shop: 'S', save: async () => {}, sendMail: async () => {} };
+
+test('Englisch: Seite, Fehler und Mail ohne deutsche Reste, mit Zeitzone', async () => {
+  const mails = [];
+  const { GET, POST } = createWithdrawRoute({ ...silent, lang: 'en', path: '/withdraw', sendMail: async (m) => { mails.push(m); }, now: () => new Date('2026-12-26T22:30:00Z') });
+  const form = await (await GET(new Request('https://shop.example/withdraw'))).text();
+  assert.match(form, /<html lang="en">/); assert.match(form, /action="\/withdraw"/); assert.match(form, /<button type="submit">Confirm withdrawal<\/button>/);
+  const bad = await (await POST(req({}))).text(); const ok = await (await POST(req(good))).text();
+  assert.match(bad, /<title>Error: Withdraw from contract/);
+  assert.match(ok, /We received your withdrawal on 26 December 2026 at 23:30 \(CET\)/);
+  assert.ok(mails[0].text.includes('26 December 2026 at 23:30 (CET)'));
+  for (const h of [form, bad, ok, mails[0].text, mails[0].subject]) assert.ok(!/Widerruf|Bitte|Bestell|Pflicht|Uhr/.test(h.replaceAll('Erika Müller', '')), h);
+});
+
+test('Eigenes Layout und eigene Texte, Shopname bleibt maskiert', async () => {
+  const { GET } = createWithdrawRoute({ ...silent, shop: '<b>S</b>', texts: { order: 'Kursnummer (Pflicht)' }, layout: ({ title, content, lang }) => `<html lang="${lang}"><title>${title}</title><nav></nav>${content}</html>` });
+  const h = await (await GET(new Request('https://shop.example/widerruf'))).text();
+  assert.match(h, /<nav><\/nav><h1>Vertrag widerrufen/); assert.match(h, /Kursnummer \(Pflicht\)/); assert.ok(!h.includes('<b>S'));
+});
+
+test('Request/Response: Mail fällt aus, zu große Eingabe, HEAD, ohne IP kein Limit', async () => {
+  const rows = [], open = [];
+  const a = createWithdrawRoute({ ...silent, onMailError: async (d, e) => { open.push([d.order, e.message]); throw new Error('Slack weg'); }, save: async (d) => { rows.push(d); }, sendMail: async () => { throw new Error('SMTP weg'); } });
+  assert.match(await (await a.POST(req(good))).text(), /schicken wir Ihnen gesondert zu/); assert.equal(rows.length, 1); assert.deepEqual(open, [['10023', 'SMTP weg']]);
+  assert.equal((await a.POST(req({ ...good, items: 'x'.repeat(30000) }))).status, 413); assert.equal(rows.length, 1);
+  const head = await a.handler(new Request('https://shop.example/widerruf', { method: 'HEAD' })); assert.equal(head.status, 200); assert.equal(await head.text(), '');
+  for (let i = 0; i < 12; i++) await a.POST(req(good));
+  assert.ok(rows.every((r) => !r.suspicious));
+  for (let i = 0; i < 11; i++) await a.POST(req(good, { 'x-forwarded-for': '192.0.2.7, 10.0.0.1' }));
+  assert.equal(rows.at(-1).suspicious, true);
 });

@@ -1,12 +1,47 @@
 {
   "name": "widerrufsbutton",
-  "version": "1.1.0",
-  "private": true,
-  "description": "Widerrufsfunktion nach § 356a BGB: barrierefreies Formular, Speicherung mit Zeitstempel, Eingangsbestätigung (Node.js und PHP)",
+  "version": "1.2.0",
+  "description": "EU withdrawal button (Widerrufsbutton, § 356a BGB) for Next.js, Express and other Node.js servers: accessible form, server timestamp, acknowledgement email. German and English.",
   "type": "module",
-  "exports": "./widerruf.mjs",
-  "bin": { "widerrufsbutton": "./pruefen.mjs" },
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test test/*.test.mjs" },
-  "license": "MIT"
+  "exports": {
+    ".": {
+      "types": "./widerruf.d.mts",
+      "default": "./widerruf.mjs"
+    },
+    "./labels.json": "./labels.json"
+  },
+  "bin": {
+    "widerrufsbutton": "./pruefen.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "types": "./widerruf.d.mts",
+  "files": [
+    "widerruf.mjs",
+    "widerruf.d.mts",
+    "pruefen.mjs",
+    "labels.json",
+    "README.en.md"
+  ],
+  "keywords": [
+    "widerrufsbutton",
+    "widerruf",
+    "withdrawal-button",
+    "eu-withdrawal",
+    "right-of-withdrawal",
+    "nextjs",
+    "express",
+    "accessibility",
+    "bfsg"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bfsgradar/widerrufsbutton.git"
+  },
+  "homepage": "https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop#nextjs"
 }
