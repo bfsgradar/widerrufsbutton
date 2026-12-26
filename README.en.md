@@ -63,7 +63,11 @@ It looks for the button on each page, follows it (including into an app's iframe
 
 For Laravel 11 to 13 there is a [Composer package](https://github.com/bfsgradar/laravel-widerrufsbutton/blob/main/README.en.md) with German and English texts, for TYPO3 13.4 and 14.3 an [extension](https://github.com/bfsgradar/typo3-widerrufsbutton).
 
-Using Claude Code, Cursor or another coding agent? `npx skills add bfsgradar/widerrufsbutton` installs a [skill](skills/widerrufsbutton/SKILL.md) (in German) with the rules, install steps and checks.
+Using Claude Code, Cursor or another coding agent? `npx skills add bfsgradar/widerrufsbutton` installs a [skill](skills/widerrufsbutton/SKILL.md) (in German) with the rules, install steps and checks. The remote MCP server `https://bfsgradar.de/mcp` lets the agent run our checks on public shops (withdrawal and cancellation button, imprint, GPSR, WCAG) and read the guide per shop system. No account needed, results are in German:
+
+```sh
+claude mcp add --transport http bfsgradar https://bfsgradar.de/mcp
+```
 
 ### Next.js, Express and other Node.js servers
 

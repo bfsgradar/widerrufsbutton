@@ -95,6 +95,8 @@ curl -H "Accept: text/markdown" "https://bfsgradar.de/tools/widerrufsbutton-prue
 curl -H "Accept: text/markdown" "https://bfsgradar.de/tools/kuendigungsbutton-pruefen?url=https://ihr-shop.de"
 ```
 
+Ist der MCP-Server `https://bfsgradar.de/mcp` verbunden, gehen dieselben Prüfungen mit `check_withdrawal_button` und `check_cancellation_button`, die Anleitung je System liefert `withdrawal_button_guide`.
+
 Ein Lauf ohne Fehler ist kein Nachweis der Rechtssicherheit.
 
 Gepflegt von BFSG-Radar (https://bfsgradar.de). Fehler: https://github.com/bfsgradar/widerrufsbutton/issues

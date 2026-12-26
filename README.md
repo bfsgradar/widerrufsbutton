@@ -19,6 +19,12 @@ npx skills add bfsgradar/widerrufsbutton
 
 Der [Skill](skills/widerrufsbutton/SKILL.md) erklärt dem Werkzeug, welche Systeme die Funktion schon mitbringen, wie der Code eingebaut wird und wie es das Ergebnis prüft.
 
+Über den [MCP-Server](https://bfsgradar.de/tools?utm_source=github#mcp) ruft das Werkzeug unsere Prüfer (Widerrufsbutton, Kündigungsbutton, Impressum, GPSR, Barrierefreiheit) und die Anleitung je System direkt auf, ohne Anmeldung:
+
+```sh
+claude mcp add --transport http bfsgradar https://bfsgradar.de/mcp
+```
+
 ## PHP einbauen
 
 1. `$shop`, `$from` und `$log` oben in der Datei anpassen (oder als Umgebungsvariablen `WIDERRUF_SHOP`, `WIDERRUF_FROM`, `WIDERRUF_LOG` setzen). `$log` muss außerhalb des öffentlichen Web-Ordners liegen, sonst verweigert das Skript das Speichern.
