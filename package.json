@@ -1,14 +1,18 @@
 {
   "name": "widerrufsbutton",
-  "version": "1.2.0",
-  "description": "EU withdrawal button (Widerrufsbutton, § 356a BGB) for Next.js, Express and other Node.js servers: accessible form, server timestamp, acknowledgement email. German and English.",
+  "version": "1.3.0",
+  "description": "EU withdrawal button (Widerrufsbutton, § 356a BGB) and German cancellation button (Kündigungsbutton, § 312k BGB) for Next.js, Express and other Node.js servers: accessible forms, server timestamp, acknowledgement email.",
   "type": "module",
   "exports": {
     ".": {
       "types": "./widerruf.d.mts",
       "default": "./widerruf.mjs"
     },
-    "./labels.json": "./labels.json"
+    "./labels.json": "./labels.json",
+    "./kuendigung": {
+      "types": "./kuendigung.d.mts",
+      "default": "./kuendigung.mjs"
+    }
   },
   "bin": {
     "widerrufsbutton": "./pruefen.mjs"
@@ -24,6 +28,8 @@
   "files": [
     "widerruf.mjs",
     "widerruf.d.mts",
+    "kuendigung.mjs",
+    "kuendigung.d.mts",
     "pruefen.mjs",
     "labels.json",
     "README.en.md"
@@ -37,7 +43,8 @@
     "nextjs",
     "express",
     "accessibility",
-    "bfsg"
+    "bfsg",
+    "kuendigungsbutton"
   ],
   "repository": {
     "type": "git",

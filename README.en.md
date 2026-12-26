@@ -68,7 +68,7 @@ For Laravel 11 to 13 there is a [Composer package](https://github.com/bfsgradar/
 [`widerruf.mjs`](widerruf.mjs) has no dependencies, ships TypeScript types and includes German and English texts. Node.js 20 or later.
 
 ```sh
-npm i github:bfsgradar/widerrufsbutton#v1.2.0
+npm i github:bfsgradar/widerrufsbutton#v1.3.0
 ```
 
 ```ts
@@ -86,6 +86,10 @@ export const { GET, POST } = createWithdrawRoute({
 ```
 
 Link it prominently on every page: `<a href="/withdraw">Withdraw from contract here</a>`. Use `<a>` rather than `<Link>`, since this is a route and not a React page, and exclude it from any login middleware. It works on `Request` and `Response`, so Hono takes it too (`handler(c.req.raw)`); Astro, SvelteKit, Bun and Deno follow the same pattern. Tested with Next.js 15 and 16 and Hono 5. For Express and `node:http` use `createWithdrawHandler` with the same options. `texts` replaces single strings or adds a language, `layout` wraps the form in your own page, `timeZone` defaults to Europe/Berlin. The rate limit is kept in memory, so on serverless hosting it counts per instance.
+
+### German cancellation button (§ 312k BGB)
+
+If you sell subscriptions to consumers in Germany, you also need a cancellation button (“Verträge hier kündigen”). The same package contains it as `widerrufsbutton/kuendigung` (`createCancelRoute`, `createCancelHandler`, German texts), see the [German README](README.md#auch-dabei-kündigungsbutton-nach--312k-bgb).
 
 ### PHP and shop systems
 

@@ -130,12 +130,9 @@ async function collect(chunks) {
   return Object.fromEntries(new URLSearchParams(raw + decoder.decode()));
 }
 
-function createCore({ shop, path = '/widerruf', save, sendMail, onMailError, limit = 10, lang = 'de', texts = {}, timeZone = 'Europe/Berlin', layout, now = () => new Date() }) {
-  if (!shop || typeof save !== 'function' || typeof sendMail !== 'function') throw new TypeError('shop, save und sendMail sind nötig');
-  if (!TEXTS[lang]) throw new TypeError(`lang: nur ${Object.keys(TEXTS).join(' oder ')}, andere Sprachen über texts`);
-  const t = { ...TEXTS[lang], ...texts };
+function createLimit(limit) {
   const hits = new Map();
-  const tooMany = (ip) => {
+  return (ip) => {
     if (!limit || !ip) return false; // ohne Adresse kein Limit, sonst zählten alle Kunden als einer
     const since = Date.now() - 3600000;
     for (const [k, v] of hits) if (v.at(-1) < since) hits.delete(k);
@@ -144,6 +141,29 @@ function createCore({ shop, path = '/widerruf', save, sendMail, onMailError, lim
     hits.set(ip, [...list, Date.now()]);
     return false;
   };
+}
+
+const nodeIp = (req) => req.ip || req.socket?.remoteAddress;
+const nodeHandler = (core, clientIp) => async (req, res) => {
+  const r = await core(req.method, () => (req.body && typeof req.body === 'object' ? req.body : collect(req)), () => clientIp(req)); // req.body: z. B. express.urlencoded()
+  res.statusCode = r.status;
+  for (const [k, v] of Object.entries(r.headers)) res.setHeader(k, v);
+  res.end(r.html);
+};
+const webIp = (request) => request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0].trim();
+const webRoute = (core, clientIp) => {
+  const handler = async (request) => {
+    const r = await core(request.method, () => collect(request.body ?? []), () => clientIp(request));
+    return new Response(request.method === 'HEAD' ? null : r.html, { status: r.status, headers: r.headers });
+  };
+  return { GET: handler, POST: handler, handler };
+};
+
+function createCore({ shop, path = '/widerruf', save, sendMail, onMailError, limit = 10, lang = 'de', texts = {}, timeZone = 'Europe/Berlin', layout, now = () => new Date() }) {
+  if (!shop || typeof save !== 'function' || typeof sendMail !== 'function') throw new TypeError('shop, save und sendMail sind nötig');
+  if (!TEXTS[lang]) throw new TypeError(`lang: nur ${Object.keys(TEXTS).join(' oder ')}, andere Sprachen über texts`);
+  const t = { ...TEXTS[lang], ...texts };
+  const tooMany = createLimit(limit);
   const page = (status, opts = {}, headers = {}) => ({
     status, html: renderPage({ shop, path, lang, t, layout, ...opts }),
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
@@ -186,25 +206,17 @@ function createCore({ shop, path = '/widerruf', save, sendMail, onMailError, lim
  * lang      'de' (Standard) oder 'en'; einzelne Texte über texts überschreiben
  * layout    ({ title, content, lang }) => html   eigenes Seitengerüst; title und content sind bereits maskiert
  */
-export function createWithdrawHandler({ clientIp = (req) => req.ip || req.socket?.remoteAddress, ...options }) {
-  const core = createCore(options);
-  return async (req, res) => {
-    const r = await core(req.method, () => (req.body && typeof req.body === 'object' ? req.body : collect(req)), () => clientIp(req)); // req.body: z. B. express.urlencoded()
-    res.statusCode = r.status;
-    for (const [k, v] of Object.entries(r.headers)) res.setHeader(k, v);
-    res.end(r.html);
-  };
+export function createWithdrawHandler({ clientIp = nodeIp, ...options }) {
+  return nodeHandler(createCore(options), clientIp);
 }
 
 /**
  * Dasselbe für Request/Response: Next.js (App Router), Hono, Astro, SvelteKit, Bun, Deno.
  * clientIp liest Kopfzeilen Ihres Hosters; ist keine davon gesetzt, entfällt das Limit.
  */
-export function createWithdrawRoute({ clientIp = (request) => request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0].trim(), ...options }) {
-  const core = createCore(options);
-  const handler = async (request) => {
-    const r = await core(request.method, () => collect(request.body ?? []), () => clientIp(request));
-    return new Response(request.method === 'HEAD' ? null : r.html, { status: r.status, headers: r.headers });
-  };
-  return { GET: handler, POST: handler, handler };
+export function createWithdrawRoute({ clientIp = webIp, ...options }) {
+  return webRoute(createCore(options), clientIp);
 }
+
+/** Nur für kuendigung.mjs, keine öffentliche Schnittstelle. */
+export const intern = { esc, line, text, STYLE, createLimit, nodeIp, nodeHandler, webIp, webRoute };

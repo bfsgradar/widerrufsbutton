@@ -5,7 +5,7 @@ Fertige, getestete Umsetzung der elektronischen Widerrufsfunktion, die Onlinesho
 - **PHP** (ab 8.0): [`widerruf.php`](widerruf.php), eine einzelne Datei
 - **Laravel** (11 bis 13): eigenes Paket [`bfsgradar/laravel-widerrufsbutton`](https://github.com/bfsgradar/laravel-widerrufsbutton), Einbau per Composer mit Migration, Mail und Blade-Komponente
 - **TYPO3** (13.4 und 14.3): Erweiterung [`bfsgradar/typo3-widerrufsbutton`](https://github.com/bfsgradar/typo3-widerrufsbutton) mit Inhaltselement, Backend-Liste und Footer-Link
-- **Next.js, Express und andere Node.js-Server** (ab 20): [`widerruf.mjs`](widerruf.mjs) mit TypeScript-Typen, deutsch und englisch, `npm i github:bfsgradar/widerrufsbutton#v1.2.0`
+- **Next.js, Express und andere Node.js-Server** (ab 20): [`widerruf.mjs`](widerruf.mjs) mit TypeScript-Typen, deutsch und englisch, `npm i github:bfsgradar/widerrufsbutton#v1.3.0`
 
 > **Erst prüfen, ob Sie das brauchen:** JTL-Shop (ab 5.7) und plentyShop LTS (ab 5.0.81) bringen die Funktion mit. Bei JTL-Shop fehlt der Formularseite ein eigener Titel ([Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#jtl)). Shopware 6 hat sie ab 6.7.9.0, der Button im Footer ist aber ab Werk ausgeschaltet ([Anleitung und Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#shopware)); eine Liste der Widerrufe mit Warnung bei gescheiterter Mail ergänzt das Plugin [Widerrufsprotokoll](https://github.com/bfsgradar/shopware-widerrufsprotokoll). WooCommerce hat sie ab 11.1 eingebaut, aber ausgeschaltet und ohne Link im Shop ([Anleitung und Plugin-Test](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#woocommerce)). Gambio hat sie ab 26.05.0, in bestehenden Shops aber nicht sichtbar. Shopify verweist auf Anfragen im Kundenkonto; in deren Bestätigungs-Mail fehlen ab Werk Datum und Uhrzeit, der [Liquid-Baustein](shopify/) ergänzt sie. Für Magento 2, Sylius und Contao gibt es kostenlose Module; für das verbreitete Magento-Modul liegt hier ein geprüftes [Zusatzmodul](magento2/) (Footer-Link, Gastbestellungen, Beschriftungen), außerdem sollten Sie [Link, Frist und Texte anpassen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#magento). [Übersicht je Shopsystem mit Quellen](https://bfsgradar.de/ratgeber/widerrufsbutton-onlineshop?utm_source=github#shopsysteme)
 
@@ -22,7 +22,7 @@ Der Versand läuft über die PHP-Funktion `mail()`. Kommen Mails nicht an, erset
 ## Next.js einbauen (App Router)
 
 ```sh
-npm i github:bfsgradar/widerrufsbutton#v1.2.0
+npm i github:bfsgradar/widerrufsbutton#v1.3.0
 ```
 
 ```ts
@@ -60,6 +60,32 @@ app.all('/widerruf', createWithdrawHandler({
 ```
 
 Hinter einem Reverse-Proxy in Express `app.set('trust proxy', 1)` setzen, sonst zählt das Limit alle Kunden als eine Adresse.
+
+## Auch dabei: Kündigungsbutton nach § 312k BGB
+
+Wer Abos, Mitgliedschaften oder andere laufende Verträge online an Verbraucher verkauft, braucht zusätzlich „Verträge hier kündigen“. [`kuendigung.mjs`](kuendigung.mjs) ist im selben Paket enthalten:
+
+```ts
+// Next.js: app/kuendigen/route.ts
+import { createCancelRoute } from 'widerrufsbutton/kuendigung';
+
+export const { GET, POST } = createCancelRoute({
+  company: 'Muster-App',
+  save: async (kuendigung) => { /* in die Datenbank schreiben, Fehler werfen lassen */ },
+  sendMail: async ({ to, subject, text }) => { /* Fehler werfen lassen */ },
+  endDate: async (kuendigung) => undefined, // freiwillig: Vertragsende nachschlagen, z. B. '31.01.2027'
+});
+```
+
+Express: `app.all('/kuendigen', createCancelHandler({ … }))`. Im Footer jeder Seite: `<a href="/kuendigen">Verträge hier kündigen</a>`.
+
+- Die Seite fragt nur ab, was § 312k Abs. 2 BGB vorsieht: Art der Kündigung, Grund, Angaben zur Person, Vertrag, Zeitpunkt, E-Mail.
+- Nach „jetzt kündigen“ kann der Kunde seine Erklärung mit Datum und Uhrzeit als Datei speichern (Abs. 3) und bekommt die Bestätigung per Mail (Abs. 4).
+- **`endDate` möglichst angeben.** Die Bestätigung muss nennen, wann der Vertrag endet. Ohne Angabe steht dort das Wunschdatum oder „nächstmöglicher Zeitpunkt“.
+- **Keine Angebote ergänzen.** Hinweise auf Vertragspause, Rabatte oder Tarifwechsel sind auf dieser Seite unzulässig (BGH, 16.07.2026, I ZR 200/25), auch im eigenen `layout`.
+- Das Modul beendet keinen Vertrag und stoppt keine Abbuchung. Das erledigen Sie nach dem Speichern.
+
+Geprüft mit Next.js 16. [Prüfer und Hintergrund zum Kündigungsbutton](https://bfsgradar.de/tools/kuendigungsbutton-pruefen?utm_source=github#code)
 
 ## Beschriftungen für andere EU-Länder
 
